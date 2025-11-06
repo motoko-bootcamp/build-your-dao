@@ -1,4 +1,12 @@
-# Online IDE configuration (safe to delete)
+# ⚠️ DEPRECATED: This file is for Gitpod Classic only
+# 
+# This project now uses Dev Containers (.devcontainer/devcontainer.json)
+# All configuration has been moved to:
+#   - .devcontainer/Dockerfile (for tool installation)
+#   - .devcontainer/devcontainer.json (for environment setup)
+#
+# This file is kept for backward compatibility but is NOT used in current Gitpod environments.
+# You can safely delete this file if you're only using Dev Containers.
 
 tasks:
   - before: |

@@ -1,3 +1,6 @@
 .mops
 **/.DS_Store
 .dfx 
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md
