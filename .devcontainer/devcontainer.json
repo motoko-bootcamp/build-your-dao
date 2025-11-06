@@ -1,0 +1,64 @@
+{
+	"name": "ICP Motoko Development",
+	// Build from Dockerfile
+	"build": {
+		"context": ".",
+		"dockerfile": "Dockerfile"
+	},
+	// Container environment
+	"containerEnv": {
+		"MO_DEV_HIDE_URLS": "1",
+		"RUST_BACKTRACE": "1",
+		"DFXVM_INIT_YES": "true"
+	},
+	// Make sure tools installed in $HOME are in PATH
+	"remoteEnv": {
+		"PATH": "${containerEnv:PATH}:/home/vscode/.local/share/dfx/bin:/home/vscode/.cargo/bin:/home/vscode/bin"
+	},
+	// Install DFX and dependencies after build
+	"postCreateCommand": "bash -l -c 'echo Installing DFX... && DFXVM_INIT_YES=true sh -ci \"$(curl -fsSL https://internetcomputer.org/install.sh)\" && export PATH=\"$HOME/.local/share/dfx/bin:$PATH\" && dfx --version && echo Installing Mops deps... && mops install || true && echo ✅ Setup complete!'",
+	// Run when container starts
+	"postStartCommand": "echo '✅ ICP Dev Environment ready. Run \"dfx start --background\" to launch local replica.'",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"dfinity-foundation.vscode-motoko",
+				"rust-lang.rust-analyzer",
+				"tamasfe.even-better-toml"
+			],
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "bash",
+				"files.watcherExclude": {
+					"**/.dfx/**": true,
+					"**/target/**": true,
+					"**/.mops/**": true
+				}
+			}
+		}
+	},
+	// Forward commonly used ICP ports
+	"forwardPorts": [
+		4943,
+		8080,
+		8000
+	],
+	"portsAttributes": {
+		"4943": {
+			"label": "IC Replica"
+		},
+		"8080": {
+			"label": "Candid UI"
+		},
+		"8000": {
+			"label": "Frontend"
+		}
+	},
+	"remoteUser": "vscode",
+	// Add optional features
+	"features": {
+		"ghcr.io/devcontainers/features/common-utils:2": {},
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {
+			"moby": true
+		}
+	}
+}
